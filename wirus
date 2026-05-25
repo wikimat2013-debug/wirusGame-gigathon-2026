@@ -1,0 +1,645 @@
+#biblioteki
+import os
+import time
+import random
+import sys
+
+#zmienne
+wybor=""
+lokalizacja=""
+hp = 5
+pr_szczepionki = 0
+kombinezon=False
+ekwipunek=[]
+runda=1
+wiedza=False
+wiedzachl=False
+Zarazony=False
+prad=True
+
+#funkcje i pętle
+if os.name == "nt":
+    command = "cls"
+else:
+    command="clear"
+
+def koniec():
+        print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+        print()
+
+        wybor=input().lower().strip()
+
+        if wybor=="a":
+            os.execv(sys.executable, ['python'] + sys.argv)
+            return
+
+        else:
+            os.execv(sys.executable, ['python'] + sys.argv)
+            return
+    
+
+def sprawdz_hp():
+    global lokalizacja
+
+    if hp < 1:
+        lokalizacja=""
+        przerwa(120)
+        print ("Drogi " + nick + " w tym miejscu kończy się gra. To wyzwanie cię pokonało. Twój końcowy wynik to: Aby zagrać jeszcze raz kliknij dowolną literę.")
+        print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+        koniec()
+
+def przerwa(gwiazdki):
+    time.sleep(0.3)
+    print()
+    print("*" * gwiazdki)
+    print()
+
+def mapa():
+    print("   generatory- chłodnia- archiwum")    
+    print("         |         |        |     \ ")
+    print("         |         |        |      \ ")
+    print("     główna sala laboratoryjna---magazyn")
+    print("         |              |          /")
+    print("         |              |         /")
+    print("    wyjście----pracownia eksperymentalna")
+    przerwa(120)
+
+def cos_jeszcze():
+    global hp 
+    print("Chcesz zabrać jeszcze 1 rzecz:")
+    print(
+        "a) strzykawki" + " " * 5 +
+        "b) kombinezon ochronny" + " " * 5 +
+        "c) kolby miarowe" + " " * 5 +
+        "d) stary mikroskop" + " " * 5 +
+        "e) nie"
+    )
+
+    wybor = input("Podaj litere przedmiotu: ").strip().lower()
+    print()
+
+    if wybor == "a":
+        print("Kiedy brałeś strzykawkę, wbiła ci się w rękę. -2 HP")
+        hp -= 2
+
+    elif wybor == "b":
+        ekwipunek.append("kombinezon")
+        print("Do twojego ekwipunku został dodany kombinezon - może pomoże ci przetrwać w strefach zarażonych")
+
+    elif wybor == "c":
+        ekwipunek.append("kolba")
+        print("Do twojego ekwipunku została dodana kolba")
+
+    elif wybor == "d":
+        ekwipunek.append("mikroskop")
+        print("Do twojego ekwipunku został dodany mikroskop")
+
+def jeszcze_jedna_szansa():
+    print()
+    print("Sprubuj jeszcze raz pamiętaj o prawidłowej kolejnośći i odpowiednich ksztaftach.Jeśli chcesz pójść gdzie indziej napisz 'exit.")
+    kod=input("kod genetyczny: ").strip().lower() #kod: abbacbabcb
+    if kod == "abbacbabcb":
+        print("Gratulacje wynalazłeś szczepionkę!! ")
+        print("Pozostała tylko ucieczka z labolatorium")
+        pr_szczepionki=100
+        print("hp: " + str(hp)+ " "*10 + "szczepionka: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+        print()
+        gsl()
+    elif kod == "exit":
+        print()
+        gsl()
+    else :
+        print()
+        print("Niestety tym razem ci się nie dało.")
+        jeszcze_jedna_szansa()
+
+    #pomieszczenia
+def generator(): #gen
+    global lokalizacja
+    print("Gdzie teraz chcesz się udać?")
+    print("a) chłodnia (y=10 x=0)")
+    print("b) główna sala laboratoryjna(y=0 x=0)")
+    print("c) otwórz mapę")
+    print("")
+    wybor = input("Podaj lokację: ").strip().lower()
+
+    if wybor == "a":
+        lokalizacja="chl"
+    elif wybor == "b":
+        lokalizacja="gsl"
+    elif wybor == "c":
+        przerwa(120)
+        mapa()
+        generator()
+    else:
+        print("Niepoprawny wybór!")
+        generator()
+        przerwa(120)
+          
+
+def chlodnia(): #chl
+    global lokalizacja
+    lokalizacja="chl"
+
+    print("Gdzie teraz chcesz się udać?")
+    print("a) zapasowe generaory energii (y=10 x= -10)")
+    print("b) główna sala laboratoryjna (y=0 x=0)")
+    print("c) archiwum (y=10 x=10)")
+    print("d) otwórz mapę")
+    print("")
+    wybor = input("Podaj lokację: ").strip().lower()
+    przerwa(120)
+    if wybor == "a":
+        lokalizacja="gen"
+    elif wybor == "b":
+        lokalizacja="gsl"
+    elif wybor == "c":
+        lokalizacja="arch"
+    elif  wybor == "d":
+        przerwa(120)
+        mapa()
+        chlodnia()
+    else:
+        print("Niepoprawny wybór!")
+        chlodnia()
+        przerwa(120)
+
+def archiwum():#arch
+    global lokalizacja
+    lokalizacja="arch"
+
+    print("Gdzie teraz chcesz się udać?")
+    print("a) chłodnia (y=10 x=0)")
+    print("b) główna sala laboratoryjna (y=0 x=0)")
+    print("c) magazyn (y=0 x=20)")
+    print("d) otwórz mapę")
+    print("")
+    wybor = input("Podaj lokację: ").strip().lower()
+
+    if wybor == "a":
+        lokalizacja="chl"
+    elif wybor == "b":
+        lokalizacja="gsl"
+    elif wybor == "c":
+        lokalizacja="mag"
+    elif  wybor == "d":
+        przerwa(120)
+        mapa()
+        archiwum()
+    else:
+        print("Niepoprawny wybór!")
+        archiwum()
+        przerwa(120)
+
+def magazyn():#mag
+    global lokalizacja
+    lokalizacja="mag"
+
+    print("Gdzie teraz chcesz się udać?")
+    print("a) archiwum (y=10 x=10)")
+    print("b) główna sala laboratoryjna (y=0 x=0)")
+    print("c) pracownia eksperymentalna (y= -10 x=5)")
+    print("d) otwórz mapę")
+    print("")
+    wybor = input("Podaj lokację: ").strip().lower()
+
+    if wybor == "a":
+        lokalizacja="arch"
+    elif wybor == "b":
+        lokalizacja="gsl"
+    elif wybor == "c":
+        lokalizacja="pe"
+    elif  wybor == "d":
+        przerwa(120)
+        mapa()
+        magazyn()
+    else:
+        print("Niepoprawny wybór!")
+        magazyn()
+        przerwa(120)
+
+def pracownia_eksperymentalna():#pe
+    global lokalizacja
+    lokalizacja="pe"
+
+    print("Gdzie teraz chcesz się udać?")
+    print("a) magazyn (y=0 x=20)")
+    print("b) główna sala laboratoryjna (y=0 x=0)")
+    print("c) wyjście (y= - 10 x= -10)")
+    print("d) otwórz mapę")
+    print("")
+    wybor = input("Podaj lokację: ").strip().lower()
+    przerwa(120)
+
+    if wybor == "a":
+        lokalizacja="mag"
+    elif wybor == "b":
+        lokalizacja="gsl"
+    elif wybor == "c":
+        lokalizacja="wyj"
+    elif  wybor == "d":
+        przerwa(120)
+        mapa()
+        pracownia_eksperymentalna()
+    else:
+        print("Niepoprawny wybór!")
+        pracownia_eksperymentalna()
+        przerwa(120)
+
+def wyjscie():#wyj
+    global lokalizacja
+    lokalizacja="wyj"
+
+    print("Gdzie teraz chcesz się udać?")
+    print("a) główna sala lobolatoryja (y=0 x=0)")
+    print("b) pracownia eksperymentalna (y= -10 x=5)")
+    print("c) otwórz mapę")
+    print("")
+    wybor = input("Podaj lokację: ").strip().lower()
+
+    if wybor == "a":
+        lokalizacja="gsl"
+    elif wybor == "b":
+        lokalizacja="pe"
+    elif wybor == "c":
+        przerwa(120)
+        mapa()
+        wyjscie()
+    else:
+        print("Niepoprawny wybór!")
+        wyjscie()
+        przerwa(120)
+
+def gsl(): #gsl
+    global lokalizacja
+    lokalizacja="gsl"
+    print("Gdzie teraz chcesz się udać?")
+    print("a) zapasowe generaory energii (y=10 x= -10)")
+    print("b) chłodnia (y=10 x=0)")
+    print("c) magazynek (y=0 x=20)")
+    print("d) archiwum (y=10 x=10)")
+    print("e) wyjście (y= -10 x= -10)")
+    print("f) pracownia eksperymentalna (y= -10 x= 5)")
+    print("g) mapa")
+    print("")
+    wybor = input("Podaj lokację: ").strip().lower()
+
+    if wybor == "a":
+        lokalizacja="gen"
+    elif wybor == "b":
+        lokalizacja="chl"
+    elif wybor == "c":
+        lokalizacja="mag"
+    elif wybor == "d":
+        lokalizacja="arch"
+    elif wybor == "e":
+        lokalizacja="wyj"
+    elif wybor == "f":
+        lokalizacja="pe"
+    elif wybor == "g":
+        przerwa(120)
+        mapa()
+        gsl()
+    else:
+        print("Niepoprawny wybór!")
+        gsl()
+        przerwa(120)      
+
+#początek
+os.system(command)
+print("Witaj w grze Escepa Virus!!" )
+print("Był to twój pierwszy dzień na prakraktykach w labolatorium ,niestety w tym samym dniu hiper " )
+print("wirus VIR-16X wymknął się z pod kontroli i zaraził jedynego naukowca poza tobą . " )
+print("Ale zanim gra się zacznie ma do ciebie 3 pytania." )
+przerwa(120)
+
+
+nick=input("Podaj nazwę gracza:  ").strip()
+przerwa (120)
+
+while nick == "":
+    nick = input("Podaj nazwę gracza: ").strip()
+    przerwa (120)
+
+
+
+print("Wybierz swoją mocną stronę:")
+print("a) ultra zdrowie ")
+print("b) pełne wyposażenie")
+print("c) nic")
+print("")
+
+wybor==input("Wybór: ").strip().lower()
+if wybor=="a":
+    hp= hp+3
+    print("0trzymujesz dodatkowo 3hp")
+
+if wybor=="b":
+    print("Otrzymałeś przedmioty, które mogą ci się przydać:")
+    print("-kombinezon ochronny" +" "*5+ "-kolba miarowa"+ " "*5+"-mikroskop")
+    ekwipunek.append("mikroskop")
+    ekwipunek.append("kolba")
+    ekwipunek.append("kombinezon")
+
+if wybor=="c":
+    print("Gratuluje udwagi! Powodzenia.")
+
+
+przerwa(120)
+print("Gdzie chcesz zacząć?")
+print("a) zapasowe generaory energii- po włączeniu aalrmu labolatorium tylko z niego korzysta (y=10 x= -10)") 
+print("b) chłodnia- trzyma się tu między innymi ine wirusy, bakterie, przeciwciała, ... (y=10 x=0)") 
+print("c) główna sala lobolatoryja- tu dokonuje się większości eksperymentów , centrum labolatorium (y=0 x=0)") 
+print("d) pracownia eksperymentalna- wykonuje się tu większoś testów i tu właśnie wirus wyszedł z kontroli (y= -10 x=5)") 
+print("   Nie radze tu się udawać bez przygotowania.")
+print()
+wybor=input("Podaj odpowiednią literkę pasującą do lokalizacji do której chcesz się udać: ").strip().lower()
+
+if wybor == "a":
+    lokalizacja="gen"
+
+elif wybor == "b":
+    lokalizacja="chl"
+
+elif wybor == "c":
+    lokalizacja="gsl"
+
+elif wybor == "d":
+    lokalizacja="pe"
+
+else:
+    przerwa (120)
+    print("Błędnie podałeś lokacje. Ustawiono domyślnie: główną salę labolatoryjną.")
+    przerwa(120)
+    gsl()
+
+
+
+#rozgrywka
+print()
+print("GRA-start!")
+while True:
+    if Zarazony==True:
+        hp-=1
+
+    if lokalizacja=="gsl":
+        lokalizacja=""
+        przerwa(120)
+
+        if wiedza==True:
+            if "mikroskop" not in ekwipunek:
+              print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+              print("Bez mikroskopu tu nic nie możesz zrobić")
+              print()
+              gsl()
+
+            elif "mikroskop"  in ekwipunek:
+                if prad==True:
+                    print("Wypisz litery komurek tak aby ich materiał gentyczny pokrywał się z materiałem wirusa. Pamiętaj o kelejności.")
+                    kod=input("kod genetyczny: ").strip().lower() #kod: abbacbabcb
+                    if kod == "abbacbabcb":
+                        pr_szczepionki=100
+                        print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+                        print()
+                        print("Gratulacje wynalazłeś lek!!  Uratuj swojego kolege ")
+                        print()
+                        gsl()
+                    else:
+                        print("Niestety tym razem ci się nie dało.")
+                        jeszcze_jedna_szansa()
+                else:
+                    print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+                    print()
+                    print("Uciekaj z stąd!!")
+                    gsl()
+        else:
+            print("Jesteś w głównej sali labolatoryjnej. Na razie nie ma tu nic ciekawego do roboty")
+            gsl()
+            print()
+            print("(Podpowiedź: udaj się do chłodni)")
+
+        sprawdz_hp()
+        print()
+        runda= runda+1
+        
+
+    
+    if lokalizacja=="mag":
+        przerwa(120)
+        lokalizacja=""
+        print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+        print()
+        print("Obecnie znajdujesz się w magazynie przeszukujesz starocie i znajdujesz:")
+        print("a) strzykawki"+ " "*5+ "b) kombinezon ochronny"+ " "*5 +"c) kolby miarowe"+ " "*5 + "d) stary mikroskop" + " "*5 + "e) nic")
+        wybor=input("Podaj litere przedmiotu: ").strip().lower()
+        print()
+
+        if wybor== "a":
+            print("Kiedy brałeś strzykawkę wbiła ci się w ręke. -2hp")
+            hp=hp-2
+            cos_jeszcze
+        elif wybor=="b":
+            ekwipunek.append("kombinezon")
+            print("Do twojego ekwipunku został dodany kombinezon- może pomoże ci przetrwać w strefach zarażónych ")
+            cos_jeszcze()
+        elif wybor=="c":
+            ekwipunek.append("kolba")
+            print("Do twojego ekwipunku został dodana kolba") 
+            cos_jeszcze()           
+        elif wybor=="d":
+            ekwipunek.append("mikroskop")
+            print("Do twojego ekwipunku został dodany mikroskop")            
+            cos_jeszcze()
+        else:
+            print("Nic nie zostało dodane do twojego ekwipunku")
+        sprawdz_hp()
+        print()
+        magazyn()
+        runda= runda+1
+
+    if lokalizacja=="arch":
+        przerwa(120)
+        lokalizacja=""
+        print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+        print()
+        print("Znajdujesz się teraz w archiwum chcesz marnować czas i grzebać w dokumentach?")
+        print("a) tak"+ " "*5+ "b) nie")
+        tak_nie=input().strip().lower()
+        if tak_nie== "a":
+            wiedza=True
+            print()
+            print("Przeszukujesz teczki z dokumentami i nagle zauważasz teczke 'wirus- bron ostateczne'. Otwierasz ją i czytasz:")
+            print("Nowa broń VIR-16X zaczyna coraz częściej mutować i co dziwne podczas mutacji kod genetyczny się nie")
+            print("zmienia ale każda wersja ma dwa objawy nudności i wysypka na całym ciele. Wirus już prawie gotowy!!")
+            print()
+            print("Był tam również zapis materiału genetycznego wirusa:")
+            print("          ³O")
+            print("      ²O   |")
+            print(" ¹/\   |   | ⁴/\ ")
+            print("   \  ◜───◝ /")
+            print("    \│  VIR-|----⁵[]")
+            print("¹⁰O--│  16x │")
+            print("    / ◟───◞ \ ")
+            print("   /   |  |     \ ")
+            print(" ⁹[]   | ⁷\/    ⁶O ")
+            print("       |")
+            print("      ⁸O")
+            print()
+            print("Znajdz komurki, których kod uzupełni kod wirusa.I powstanie lek. ")
+            przerwa(120)
+        sprawdz_hp()
+        print()
+        archiwum()
+        runda= runda+1
+    
+    if lokalizacja== "chl":
+        lokalizacja=""
+        przerwa(120)
+        print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+        if prad==True:
+            if wiedza==True:
+                wiedzachl=True
+                
+                print("Jesteś teraz w chłodni labolatorium tu trzyma wszystkie swoje komórki , ... ALe w tym wszystkim dostrzegasz trzy ")
+                print("wyróżniające się schematy komórek. Przypominasz sobie że idealnie pasują do kodu gnetycznego wirusa i postanawiasz")
+                print("zabrać je.")
+                print("")
+                print("\/      ◡     []")
+                print(" |      |      |")
+                print(" A      B      C")     
+                if random.random() < 0.47:  
+                    przerwa(120)
+                    hp -= 2
+                    print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+                    print("Niestety podczas wyciągania blaszki wypadła ci z ręki. -2hp")
+                print()
+            
+            elif wiedza==False:
+                print("Strasznie tu zimno i są jakieś blaszki.")
+                print("(Podpowiedź: Przeszukaj archiwum)")
+
+        if prad==False:
+            print("Jesteś teraz w chłodni, lodówki się rozmroziły przez co wszystkie próbki się popsuły przez brak prądu")
+
+        sprawdz_hp()
+        print()
+        chlodnia()
+        runda= runda+1
+
+    if lokalizacja=="pe":
+        lokalizacja=""
+        przerwa(120)
+        print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+        print()
+        if "kombinezon" not in ekwipunek:
+            print("Wszedłeś bez przygotowania do pomieszczenia, w którym grasuje wirus. Zostałeś zarażony. Co runde zostanie zabrae ci 1 hp.  ")
+            Zarazony=True
+        elif "kombinezon" in ekwipunek:
+            if pr_szczepionki== 100:
+                if random.random()< 0.8:
+                    print("Ostrożnie wchodzisz do pracowni eksperyentalnej i widzisz swojego kolege, leży na ziemi pluje krwią, ma wysypkę na całym " )
+                    print("ciele i ledwo może wziąść oddech. Podajesz mu lekarstwo i powoli objawi odpuszczają, jego oddech się reguluje i , ")
+                    print("krwotok ustaje ale wysypka nie usyaje. Mimo tego jest ci bardzo wdzięczny. ALe nadal jesteście zamknięci w labolatorium")
+                else:
+                    print("Ostrożnie wchodzisz do pracowni eksperyentalnej i widzisz swojego kolege, leży na ziemi pluje krwią, ma wysypkę na całym " )
+                    print("ciele i ledwo może wziąść oddech. Podajesz mu lekarstwo ale objawy nie odpuszczają,Było za późno dla niego. Zostałeś sam  ")
+                    print("w labolatorium, z którego nadal nie wiesz jak uciec.")
+            else:
+                print("Widzisz kolege, któy definitywnie potrzebuje pomocy,ale nie wiesz jak mu.")
+        sprawdz_hp()
+        print()
+        pracownia_eksperymentalna()
+        runda= runda+1
+
+    if lokalizacja=="gen":
+        lokalizacja=""
+        przerwa(120)
+        
+        print("Znajdujesz się teraz w generatorowni, dostracza ona prąd dla całego labolatorium.")
+        if prad==True:
+            print("Może chciłbyś odciać labolatorium od prądu? ")
+            wybor=input("a) tak"+" "*5 + "b) nie").strip().lower()
+            if wybor== "a":
+                prad=False
+                print()
+                print("Jak chcesz to zrobić:")
+                print("a) wylej na generator wode"+" "*5 +"b) wywołaj przeciążęnie")
+                if "kolba" in ekwipunek:
+                    print("c) przetnij główny przewód kawałkiem szklanej kolby")
+                print()
+                wybor=input("Wybór: ").strip().lower()
+
+                if wybor=="a":
+                    hp=hp-1
+                    print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+                    print()
+                    print("Chwytasz swój bidon zwodą i wylewasz na generator. Iskry błyskają i światło nagle się wyłącza światło.")
+                    print("Niestety iskry cię poparzyły. -1hp")
+                if wybor=="b":
+                    print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+                    print()
+                    print("Całą energie przekierowujesz do jednego pomieszczenia- pracowni eksperymentalnej. Pracownia zamienia się w istną")
+                    print("kulę ognia. Po tym wydarzeniu światła gasną.Cały budynek jest bez zasilania")
+                if wybor=="c":
+                    hp= hp-2
+                    print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+                    print()
+                    print("Chwytasz kolbę z całej siły ją roztrzaskujesz na głowny kabel zasilania.Światło momentalnie")
+                    print("gaśnie,a odłamki latają po całym pomieszczeniu. Niestety kilka odłamków leci w twoją stronę. -2hp")
+
+
+        sprawdz_hp()
+        print()
+        generator()
+        runda= runda+1
+
+
+    if lokalizacja=="wyj":
+        lokalizacja=""
+        przerwa(120)
+
+        if prad==True:
+            hp=hp-1
+            print("hp: " + str(hp)+ " "*10 + "lek: " + str(pr_szczepionki)+"%"+" "*10+"runda: "+str(runda))
+            print()
+            print("Uciekasz, chcesz opuścić to straszne miejsce nagle przed twoją twarzą stoi para metalowych drzwi starasz")
+            print("się je wyważyć łomem, ale delikatne cię popieścił prądi drzwi ani drgneły. -1hp")
+            print()
+            wyjscie()
+        if prad==False:
+            print("Biegniesz przez korytaż prawie nic nie widać przez brak prądu. W pewnym momencie dostrzegasz pare metalowych drzwi.")
+            if pr_szczepionki==100:
+                if random.random()<0.65:
+                    print("Już je otwierasz ale powsrzymuje cię myśl z tyłu głowy- wiesz,że jeśli ty uciekniesz to wirus też. W ostatniej ")
+                    print("chwili przypominasz sobie że etanol idealnie zabija większość wirusów. Szybko idziesz do magazynu po etanol i ")
+                    print("natychmiast oczyszczasz labolatorium. Nadal wiesz, że jakieś wirusy się ostaną, ale w razie problemów masz lek.")
+                    przerwa(120)
+                    print("KONIEC")
+                    print("Gratulacje udało ci się uciec z labolatorium i wynaleść lek na VIR-16X.")
+                    koniec()
+                else:
+                    print("Wywarzasz je energicznie i już witasz wolność. Po otwarciu przypominasz sobie, że raz z tobą uciekł ")
+                    print("również wirus VIR-16X, ale było już za późno. Pociesza cię chociaż myśl, że masz lek w razie kłopotó")
+                    przerwa(120)
+                    print("KONIEC")
+                    print("Gratulacje udało ci się uciec z labolatorium i wynaleść lek na VIR-16X.  ")                   
+                    koniec()
+            
+            else:
+                if random.random()<0.65:
+                    print("Już je otwierasz ale powsrzymuje cię myśl z tyłu głowy- wiesz,że jeśli ty uciekniesz to wirus też. W ostatniej chwili")
+                    print(" przypominasz sobie że etanol idealnie zabija większość wirusów. Szybko idziesz do magazynu po etanol i natychmiast")
+                    print(" oczyszczasz labolatorium.Nadal wiesz, że jakieś wirusy się ostały, ale myślisz: trudno i wychodzisz na wolność.")
+                    przerwa(120)
+                    print("KONIEC")
+                    print("Gratulacje udało ci się uciec z labolatorium ,ale niestety nie udało ci się wynaleść leku na VIR-16X." )
+                    koniec()
+                else:
+                    print("Wywarzasz je energicznie i już witasz wolność. Po otwarciu przypominasz sobie, że raz z tobą uciekł ")
+                    print("również wirus VIR-16X, ale było już za późno.")     
+                    print("Gratulacje udało ci się uciec z labolatorium ,ale niestety nie udało ci się wynaleść leku na VIR-16X." )
+                    koniec()
+
+        sprawdz_hp()
+        print()
+        runda= runda+1
